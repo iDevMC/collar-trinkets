@@ -1,19 +1,23 @@
 package mom.wii.collartrinkets;
 
+import java.util.stream.Collectors;
+
+import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import eu.pb4.placeholders.api.PlaceholderResult;
 import eu.pb4.placeholders.api.Placeholders;
 import io.wispforest.accessories.api.slot.SlotEntryReference;
 import net.fabricmc.api.ModInitializer;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.tag.TagKey;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.util.stream.Collectors;
 
 public class CollarTrinkets implements ModInitializer {
     public static final String MOD_ID = "collartrinkets";
@@ -41,7 +45,11 @@ public class CollarTrinkets implements ModInitializer {
                 return PlaceholderResult.value(entity.getDisplayName());
             }
             SlotEntryReference collar = entity.accessoriesCapability().getFirstEquipped(CollarTrinkets::isCollar);
-            if (collar.stack().hasCustomName()) {
+            
+            // real talk, i hate this component system... :(
+            @Nullable Text text = collar.stack().get(DataComponentTypes.CUSTOM_NAME);
+            
+            if (text != null) {
                 return PlaceholderResult.value(collar.stack().getName());
             } else {
                 return PlaceholderResult.value(entity.getDisplayName());
@@ -50,6 +58,6 @@ public class CollarTrinkets implements ModInitializer {
     }
 
     public static Identifier id(String id) {
-        return new Identifier(MOD_ID, id);
+        return Identifier.of(MOD_ID, id);
     }
 }

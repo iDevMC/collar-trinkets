@@ -7,7 +7,9 @@ import net.minecraft.sound.SoundEvent;
 import static mom.wii.collartrinkets.CollarTrinkets.id;
 
 public class CollarTrinketsSounds {
-    public static void initialize() {}
+	
+	public static void initialize() {}
 
     public static final SoundEvent COLLAR_BELL = Registry.register(Registries.SOUND_EVENT, id("collar_bell"), SoundEvent.of(id("collar_bell")));
+
 }

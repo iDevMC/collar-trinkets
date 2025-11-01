@@ -23,3 +23,7 @@ dyeable collar trinkets for players!!
 - https://modrinth.com/mod/styledplayerlist
 - https://modrinth.com/mod/origins
 - theoretically works with Sinytra Connector, although I haven't tested it
+
+### mykel's note
+boyfriend asked me to port this for his forever world... 😭 <br>
+i also consider this semi-completed — enough for it to work but not polished enough, might come back to it someday; might even port it to every versions in 1.21 since i might as well at this point

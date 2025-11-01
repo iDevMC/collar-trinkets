@@ -3,19 +3,15 @@
   "category": "equipment",
   "pattern": [
     "LL",
-    "LL",
-    " B"
+    "LL"
   ],
   "key": {
     "L": {
       "item": "minecraft:leather"
-    },
-    "B": {
-      "item": "minecraft:bell"
     }
   },
   "result": {
-    "item": "collartrinkets:bell_collar",
+    "id": "collartrinkets:collar",
     "count": 1
   }
 }

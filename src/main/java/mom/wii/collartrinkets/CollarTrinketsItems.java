@@ -1,7 +1,6 @@
 package mom.wii.collartrinkets;
 
 import mom.wii.collartrinkets.item.CollarItem;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
@@ -22,11 +21,11 @@ public class CollarTrinketsItems {
     }
 
     public static final CollarItem COLLAR = (CollarItem) register(
-            new CollarItem(new FabricItemSettings().maxCount(1), false),
+            new CollarItem(new Item.Settings().maxCount(1), false),
             "collar"
     );
     public static final CollarItem COLLAR_WITH_BELL = (CollarItem) register(
-            new CollarItem(new FabricItemSettings().maxCount(1), true),
+            new CollarItem(new Item.Settings().maxCount(1), true),
             "bell_collar"
     );
 

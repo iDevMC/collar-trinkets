@@ -15,6 +15,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Entity.class)
 public abstract class EntityMixin {
+	
+	/* not sure where it's required to add the check but this works fine for now i guess */
+	
     @Shadow public abstract World getWorld();
 
     @Inject(method = "playStepSound", at = @At("TAIL"))
@@ -22,6 +25,10 @@ public abstract class EntityMixin {
         if ((Entity) (Object) this instanceof LivingEntity && !this.getWorld().isClient) {
             LivingEntity entity = (LivingEntity) (Object) this;
             if (entity.accessoriesCapability() != null && entity.accessoriesCapability().isEquipped(CollarTrinketsItems.COLLAR_WITH_BELL)) {
+            	
+            	if(entity.hasVehicle())
+            		return;
+            	
                 entity.getWorld().playSound(null, entity.getX(), entity.getY(), entity.getZ(), CollarTrinketsSounds.COLLAR_BELL, entity.getSoundCategory(), 1f, 1f);
             }
         }
@@ -32,6 +39,10 @@ public abstract class EntityMixin {
         if ((Entity) (Object) this instanceof LivingEntity && !this.getWorld().isClient) {
             LivingEntity entity = (LivingEntity) (Object) this;
             if (entity.accessoriesCapability() != null && entity.accessoriesCapability().isEquipped(CollarTrinketsItems.COLLAR_WITH_BELL)) {
+            	
+            	if(entity.hasVehicle())
+            		return;
+            	
                 entity.getWorld().playSound(null, entity.getX(), entity.getY(), entity.getZ(), CollarTrinketsSounds.COLLAR_BELL, entity.getSoundCategory(), 1f, 1f);
             }
         }

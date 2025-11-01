@@ -10,11 +10,17 @@
       "contact": {
         "homepage": "https://wii.mom"
       }
-    }
+    },
+	{
+		"name": "mykelsarchive",
+		"contact": {
+			"homepage": "https://discord.gg/8mnbW4awHE"
+		}
+	}
   ],
   "contact": {
-    "sources": "https://github.com/wiidotmom/collar-trinkets",
-    "issues": "https://github.com/wiidotmom/collar-trinkets/issues"
+    "sources": "https://github.com/iDevMC/collar-trinkets",
+    "issues": "https://github.com/iDevMC/collar-trinkets/issues"
   },
   "license": "0BSD",
   "icon": "assets/collartrinkets/icon.png",

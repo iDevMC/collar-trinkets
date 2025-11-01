@@ -6,6 +6,7 @@ import mom.wii.collartrinkets.CollarTrinketsItems;
 import mom.wii.collartrinkets.item.CollarItem;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.minecraft.component.type.DyedColorComponent;
 
 public class CollarTrinketsClient implements ClientModInitializer {
     @Override
@@ -14,10 +15,9 @@ public class CollarTrinketsClient implements ClientModInitializer {
 
         AccessoriesRendererRegistry.registerRenderer(CollarTrinketsItems.COLLAR, () -> new CollarItem.Renderer(false));
         AccessoriesRendererRegistry.registerRenderer(CollarTrinketsItems.COLLAR_WITH_BELL, () -> new CollarItem.Renderer(true));
-
-        ColorProviderRegistry.ITEM.register(
-                (stack, tintIndex) -> tintIndex == 0 ? CollarTrinketsItems.COLLAR.getColor(stack) : 0xFFFFFFFF,
-                CollarTrinketsItems.COLLAR, CollarTrinketsItems.COLLAR_WITH_BELL
-        );
+        
+        // i absolutely hate this thing here, glad i figured it out
+		ColorProviderRegistry.ITEM.register((stack, tintIndex) -> tintIndex == 0 ? DyedColorComponent.getColor(stack, 0xffffff) : 0xFFFFFFFF, CollarTrinketsItems.COLLAR, CollarTrinketsItems.COLLAR_WITH_BELL);
     }
+
 }
